@@ -1,4 +1,5 @@
 import numpy as np
+from math import cos, sin, tan
 
 from .dynamics_model import DynamicsModel
 
@@ -17,4 +18,4 @@ class KinematicBicycle2D(DynamicsModel):
         X: [x, y, theta, delta]^T -- theta is heading angle, delta is steering angle
         U: [v, phi]^T -- velocity and steering rate
         """
-        raise NotImplementedError("Exercise kinematic-bicycle-2d is not implemented")
+        return np.vstack((u[0]*cos(x[2]), u[0]*sin(x[2]), u[0]*tan(x[3])/self.L, u[1]))

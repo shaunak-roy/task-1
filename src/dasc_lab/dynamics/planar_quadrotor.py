@@ -1,5 +1,5 @@
 import numpy as np
-
+from math import sin, cos
 from .dynamics_model import DynamicsModel
 
 
@@ -18,4 +18,5 @@ class PlanarQuadrotor(DynamicsModel):
         X: [x, z, theta, x_dot, z_dot, theta_dot]^T
         U: [F_a, F_b]^T
         """
-        raise NotImplementedError("Exercise planar-quadrotor is not implemented")
+        F_tot = u[0] + u[1]
+        return np.vstack((x[3], x[4], x[5], -1/self.M*(F_tot)*sin(x[2]), 1/self.M*(F_tot)*cos(x[2]) - 9.81, self.L/self.I*(u[1] - u[0])))

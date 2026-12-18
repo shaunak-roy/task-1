@@ -2,7 +2,6 @@ import numpy as np
 
 from .dynamics_model import DynamicsModel
 
-
 class LinearDynamics(DynamicsModel):
     """Class representing any system with linear dynamics."""
 
@@ -13,4 +12,4 @@ class LinearDynamics(DynamicsModel):
 
     def f(self, x: np.ndarray, u: np.ndarray) -> np.ndarray:
         """Evaluate the System Matrices"""
-        raise NotImplementedError("Exercise linear-dynamics is not implemented")
+        return self.A@x + self.B@u

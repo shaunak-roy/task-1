@@ -8,4 +8,4 @@ class SingleIntegrator(LinearDynamics):
 
     def __init__(self, n: int):
         """Define the system matrices for an n-dimensional single integrator, and pass them to the constructor for the LinearSystem superclass."""
-        raise NotImplementedError("Exercise single-integrator is not implemented")
+        super().__init__(np.zeros((n, n)), np.eye(n))

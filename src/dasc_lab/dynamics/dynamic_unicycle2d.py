@@ -1,4 +1,5 @@
 import numpy as np
+from math import cos, sin
 
 from .dynamics_model import DynamicsModel
 
@@ -11,4 +12,4 @@ class DynamicUnicycle2D(DynamicsModel):
         X: [x, y, theta, v]^T
         U: [a, omega]^T
         """
-        raise NotImplementedError("Exercise dynamic-unicycle-2d is not implemented")
+        return np.vstack((x[3]*cos(x[2]), x[3]*sin(x[2]), u[1], u[0]))
